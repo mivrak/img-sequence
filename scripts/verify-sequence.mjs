@@ -17,6 +17,7 @@
  * Usage:
  *   node skills/img-sequence/scripts/verify-sequence.mjs
  *   node skills/img-sequence/scripts/verify-sequence.mjs --route src/app/scrapers/day-night
+ *   node scripts/verify-sequence.mjs --root ../my-app --route src/app/scrapers/day-night
  */
 
 import {
@@ -43,6 +44,7 @@ const cliArg = (name, fallback) => {
 };
 
 const ROUTE_ARG = cliArg("route", "src/app/scrapers/day-night");
+const ROOT_ARG = cliArg("root", null);
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 const findRoot = (start) => {
@@ -56,9 +58,10 @@ const findRoot = (start) => {
   return null;
 };
 
-const ROOT = findRoot(HERE);
-if (!ROOT) {
-  console.error("imgSequence: could not find the project root (needs public/ and src/).");
+const ROOT = ROOT_ARG ? resolve(process.cwd(), ROOT_ARG) : findRoot(HERE);
+if (!ROOT || !existsSync(join(ROOT, "public")) || !existsSync(join(ROOT, "src"))) {
+  console.error("imgSequence: no project root found (needs a folder with public/ and src/).");
+  console.error("Run this from inside the hosting project, or pass --root <path>.");
   process.exit(1);
 }
 

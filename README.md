@@ -108,6 +108,9 @@ Prompts it is built for:
 ```powershell
 node skills/img-sequence/scripts/verify-sequence.mjs
 node skills/img-sequence/scripts/verify-sequence.mjs --route src/app/scrapers/day-night
+
+# clone of this repo, pointed at a project elsewhere
+node scripts/verify-sequence.mjs --root ../my-app --route src/app/scrapers/day-night
 ```
 
 It reads the stage component, the CSS module and the real frame directory, with
